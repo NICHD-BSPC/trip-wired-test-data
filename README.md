@@ -1,15 +1,15 @@
-## TRIP-WIRE Test Data Generation Script
+## TRIP-WIREDD Test Data Generation Script
 
 This directory will generate test data `test_R1.fastq.gz` and
 `test_R2.fastq.gz` files from a full TRIP experiment on mouse. These test files
 will contain only reads from chromosome 19 identified in the normalization,
 expression, and mapping libraries. The small size of the test data allows for
 downstream analyses to run quickly and are designed for CI/CD testing of the [TRIP
-analysis software, trip-wire](https://github.com/NICHD-BSPC/trip-wire).
+analysis software, trip-wired](https://github.com/NICHD-BSPC/trip-wired).
 
 The workflow in this repo extracts chr19 barcodes from the normalization,
 expression, and mapping library from the either the original TRIP Perl script
-or the TRIP-wire pipeline. The test dataset is built from 2 pools/experiments
+or the `trip-wired` pipeline. The test dataset is built from 2 pools/experiments
 for 2 conditions with 2 technical replicates each. See below for configuration
 details.
 
@@ -29,14 +29,14 @@ downstream DESeq2 analysis can't estimate variance.
 So in the [downstream](downstream) directory we provide a separate set of
 results with subsetted samples and randomized names from running the workflow
 on actual data that can be used for testing the RMarkdown differential analysis
-in trip-wire.
+in trip-wired.
 
 
 ## Running the workflow
 
-1) Clone this directory using `git clone https://github.com/NICHD-BSPC/trip-wire-test-data`
+1) Clone this directory using `git clone https://github.com/NICHD-BSPC/trip-wired-test-data`
 
-2) With [conda installed](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) and the [Bioconda channel set up](https://bioconda.github.io/), build and create a conda environment using `mamba create -p ./env --file requirements.txt`
+2) With [conda installed](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) and the [Bioconda channel set up](https://bioconda.github.io/), build and create a conda environment using `conda create -p ./env --file requirements.txt`
 
 3) Activate the environment using `conda activate ./env`
 
